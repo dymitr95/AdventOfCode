@@ -2,262 +2,129 @@
 
 public class PartTwo
 {
-    Dictionary<string, List<List<int>>> Loop = new Dictionary<string, List<List<int>>>();
-    
+    static readonly Dictionary<char, (int, int)[]> Dirs = new()
+    {
+        ['|'] = new[] { (-1, 0), (1, 0) },
+        ['-'] = new[] { (0, -1), (0, 1) },
+        ['L'] = new[] { (-1, 0), (0, 1) },
+        ['J'] = new[] { (-1, 0), (0, -1) },
+        ['7'] = new[] { (1, 0), (0, -1) },
+        ['F'] = new[] { (1, 0), (0, 1) },
+    };
+
+
     public int Run(string input)
     {
-        var result = 0;
+        var grid = input.Split("\r\n");
+        int H = grid.Length;
+        int W = grid[0].Length;
 
-        var inputMap = ParseInput(input);
+        var map = new char[H, W];
+        int sr = 0, sc = 0;
 
-        var map = PrepareMap(inputMap);
-
-        var startX = 0;
-        var startY = 0;
-
-        for (var i = 0; i < map.Length; i++)
+        for (int r = 0; r < H; r++)
+        for (int c = 0; c < W; c++)
         {
-            for (var j = 0; j < map[i].Length; j++)
+            map[r, c] = grid[r][c];
+            if (map[r, c] == 'S')
             {
-                if (map[i][j] != "S") continue;
-                startX = j;
-                startY = i;
+                sr = r;
+                sc = c;
+            }
+        }
+
+        // Determine S shape
+        var connects = new List<(int, int)>();
+        foreach (var (dr, dc) in new[] { (-1,0),(1,0),(0,-1),(0,1) })
+        {
+            int nr = sr + dr, nc = sc + dc;
+            if (nr < 0 || nc < 0 || nr >= H || nc >= W) continue;
+            if (!Dirs.ContainsKey(map[nr, nc])) continue;
+
+            foreach (var (r2, c2) in Dirs[map[nr, nc]])
+                if (nr + r2 == sr && nc + c2 == sc)
+                    connects.Add((dr, dc));
+        }
+
+        map[sr, sc] = GetPipe(connects);
+
+        // Trace loop
+        var loop = new HashSet<(int, int)>();
+        int cr = sr, cc = sc;
+        int pr = -1, pc = -1;
+
+        while (true)
+        {
+            loop.Add((cr, cc));
+            foreach (var (dr, dc) in Dirs[map[cr, cc]])
+            {
+                int nr = cr + dr, nc = cc + dc;
+                if (nr == pr && nc == pc) continue;
+                if (!Dirs.ContainsKey(map[nr, nc])) continue;
+
+                pr = cr; pc = cc;
+                cr = nr; cc = nc;
                 break;
             }
+            if (cr == sr && cc == sc) break;
         }
-        
-        
 
-        if (startY != 0 && map[startY - 1][startX] != ".")
+        // Flood fill outside
+        bool[,] outside = new bool[H, W];
+        var q = new Queue<(int, int)>();
+
+        for (int r = 0; r < H; r++)
         {
-            var res = GetPathLength(map, startX, startY - 1, 0, 'b') / 2;
-            if (result < res)
+            Enqueue(r, 0);
+            Enqueue(r, W - 1);
+        }
+        for (int c = 0; c < W; c++)
+        {
+            Enqueue(0, c);
+            Enqueue(H - 1, c);
+        }
+
+        void Enqueue(int r, int c)
+        {
+            if (outside[r, c] || loop.Contains((r, c))) return;
+            outside[r, c] = true;
+            q.Enqueue((r, c));
+        }
+
+        while (q.Count > 0)
+        {
+            var (r, c) = q.Dequeue();
+            foreach (var (dr, dc) in new[] { (-1,0),(1,0),(0,-1),(0,1) })
             {
-                result = res;
-                Loop = new Dictionary<string, List<List<int>>> { { "S", [] } };
-                Loop["S"].Add([startX,startY]);
+                int nr = r + dr, nc = c + dc;
+                if (nr < 0 || nc < 0 || nr >= H || nc >= W) continue;
+                if (outside[nr, nc] || loop.Contains((nr, nc))) continue;
+                outside[nr, nc] = true;
+                q.Enqueue((nr, nc));
             }
         }
 
-        if (map[startY + 1][startX] != ".")
-        {
-            var res = GetPathLength(map, startX, startY + 1, 0, 't') / 2;
-            if (result < res)
-            {
-                result = res;
-                Loop = new Dictionary<string, List<List<int>>> { { "S", [] } };
-                Loop["S"].Add([startX,startY]);
-            }
-        }
+        // Count enclosed tiles
+        int enclosed = 0;
+        for (int r = 0; r < H; r++)
+        for (int c = 0; c < W; c++)
+            if (!outside[r, c] && !loop.Contains((r, c)))
+                enclosed++;
 
-        if (map[startY][startX + 1] != ".")
-        {
-            var res = GetPathLength(map, startX + 1, startY, 0, 'l') / 2;
-            if (result < res)
-            {
-                result = res;
-                Loop = new Dictionary<string, List<List<int>>> { { "S", [] } };
-                Loop["S"].Add([startX,startY]);
-            }
-        }
-
-        if (map[startY][startX - 1] != ".")
-        {
-            var res = GetPathLength(map, startX - 1, startY, 0, 'r') / 2;
-            if (result < res)
-            {
-                result = res;
-                Loop = new Dictionary<string, List<List<int>>> { { "S", [] } };
-                Loop["S"].Add([startX,startY]);
-            }
-        }
-
-        var loopMap = new string[map.Length][];
-        for (var i = 0; i < map.Length; i++)
-        {
-            loopMap[i] = new string[map[i].Length];
-            for (var j = 0; j < map[i].Length; j++)
-            {
-                loopMap[i][j] = ".";
-            }
-        }
-
-        foreach (var key in Loop.Keys)
-        {
-            foreach (var coords in Loop[key])
-            {
-                loopMap[coords[1]][coords[0]] = key;
-            }
-        }
-        
-        PrintMap(loopMap);
-
-        return result;
+        return enclosed;
     }
-
-
-    private int GetPathLength(string[][] map, int x, int y, int length, char way)
+    static char GetPipe(List<(int, int)> dirs)
     {
-        var stack = new Stack<(string[][], int, int, int, char)>();
-        stack.Push((map, x, y, length, way));
-
-        while (stack.Count > 0)
+        dirs.Sort();
+        return dirs switch
         {
-            var data = stack.Pop();
-            map = data.Item1;
-            x = data.Item2;
-            y = data.Item3;
-            length = data.Item4;
-            way = data.Item5;
-
-            length += 1;
-
-            if (Loop.ContainsKey(map[y][x]))
-            {
-                Loop[map[y][x]].Add([x,y]);
-            }
-            else
-            {
-                Loop.Add(map[y][x], []);
-                Loop[map[y][x]].Add([x,y]);
-            }
-
-            if (map[y][x] == "S")
-            {
-                return length;
-            }
-
-            if (way == 't')
-            {
-                if (map[y][x] == "|")
-                {
-                    stack.Push((map, x, y + 1, length, 't'));
-                    continue;
-                }
-
-                if (map[y][x] == "L")
-                {
-                    stack.Push((map, x + 1, y, length, 'l'));
-                    continue;
-                }
-
-                if (map[y][x] == "J")
-                {
-                    stack.Push((map, x - 1, y, length, 'r'));
-                    continue;
-                }
-            }
-
-            if (way == 'b')
-            {
-                if (map[y][x] == "|")
-                {
-                    stack.Push((map, x, y - 1, length, 'b'));
-                    continue;
-                }
-
-                if (map[y][x] == "7")
-                {
-                    stack.Push((map, x - 1, y, length, 'r'));
-                    continue;
-                }
-
-                if (map[y][x] == "F")
-                {
-                    stack.Push((map, x + 1, y, length, 'l'));
-                    continue;
-                }
-            }
-
-            if (way == 'r')
-            {
-                if (map[y][x] == "-")
-                {
-                    stack.Push((map, x - 1, y, length, 'r'));
-                    continue;
-                }
-
-                if (map[y][x] == "L")
-                {
-                    stack.Push((map, x, y - 1, length, 'b'));
-                    continue;
-                }
-
-                if (map[y][x] == "F")
-                {
-                    stack.Push((map, x, y + 1, length, 't'));
-                    continue;
-                }
-            }
-
-            if (way == 'l')
-            {
-                if (map[y][x] == "-")
-                {
-                    stack.Push((map, x + 1, y, length, 'l'));
-                    continue;
-                }
-
-                if (map[y][x] == "J")
-                {
-                    stack.Push((map, x, y - 1, length, 'b'));
-                    continue;
-                }
-
-                if (map[y][x] == "7")
-                {
-                    stack.Push((map, x, y + 1, length, 't'));
-                    continue;
-                }
-            }
-        }
-
-        return -1;
-    }
-
-    private void PrintMap(string[][] map)
-    {
-        for (var i = 0; i < map.Length; i++)
-        {
-            for (var j = 0; j < map[i].Length; j++)
-            {
-                Console.Write(map[i][j]);
-            }
-
-            Console.Write("\r\n");
-        }
-    }
-
-    private string[][] ParseInput(string input)
-    {
-        var splitInput = input.Split("\r\n");
-        var output = new string[splitInput.Length][];
-
-        for (var i = 0; i < splitInput.Length; i++)
-        {
-            output[i] = new string[splitInput[i].Length];
-            for (var j = 0; j < output[i].Length; j++)
-            {
-                output[i][j] = splitInput[i][j].ToString();
-            }
-        }
-
-        return output;
-    }
-
-    private string[][] PrepareMap(string[][] map)
-    {
-        var output = new string[map.Length][];
-
-        for (var i = 0; i < map.Length; i++)
-        {
-            output[i] = new string[map[i].Length];
-            for (var j = 0; j < map[i].Length; j++)
-            {
-                output[i][j] = map[i][j];
-            }
-        }
-        
-        return output;
+            var d when d.Contains((-1,0)) && d.Contains((1,0)) => '|',
+            var d when d.Contains((0,-1)) && d.Contains((0,1)) => '-',
+            var d when d.Contains((-1,0)) && d.Contains((0,1)) => 'L',
+            var d when d.Contains((-1,0)) && d.Contains((0,-1)) => 'J',
+            var d when d.Contains((1,0)) && d.Contains((0,-1)) => '7',
+            var d when d.Contains((1,0)) && d.Contains((0,1)) => 'F',
+            _ => throw new Exception("Invalid S")
+        };
     }
 }

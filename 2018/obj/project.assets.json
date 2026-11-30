@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "F:\\C#\\AdventOfCode\\2018\\2018\\2018.csproj",
+      "projectUniqueName": "F:\\C#\\AdventOfCode\\2018\\2018.csproj",
       "projectName": "2018",
-      "projectPath": "F:\\C#\\AdventOfCode\\2018\\2018\\2018.csproj",
+      "projectPath": "F:\\C#\\AdventOfCode\\2018\\2018.csproj",
       "packagesPath": "C:\\Users\\ddrag\\.nuget\\packages\\",
-      "outputPath": "F:\\C#\\AdventOfCode\\2018\\2018\\obj\\",
+      "outputPath": "F:\\C#\\AdventOfCode\\2018\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\ddrag\\AppData\\Roaming\\NuGet\\NuGet.Config",
