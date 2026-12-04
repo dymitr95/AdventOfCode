@@ -1,6 +1,7 @@
 ﻿using _2026.Days.Day01;
 using _2026.Days.Day02;
 using _2026.Days.Day03;
+using _2026.Days.Day04;
 using _2026.Structure;
 
 var totalTime = 0.0;
@@ -19,8 +20,14 @@ double dayTotalTime;
 // totalTime += dayTotalTime;
 
 //DAY 3
-var day3 = new Day<int, int>(3, new Day3Part1(), new Day3Part2());
-dayTotalTime = day3.Solve();
+// var day3 = new Day<int, int>(3, new Day3Part1(), new Day3Part2());
+// dayTotalTime = day3.Solve();
+// Console.WriteLine($"Day total runtime: {dayTotalTime:F3} ms");
+// totalTime += dayTotalTime;
+
+//DAY 4
+var day4 = new Day<int, int>(4, new Day4Part1(), new Day4Part2());
+dayTotalTime = day4.Solve();
 Console.WriteLine($"Day total runtime: {dayTotalTime:F3} ms");
 totalTime += dayTotalTime;
 
