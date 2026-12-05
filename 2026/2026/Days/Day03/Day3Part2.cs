@@ -2,9 +2,9 @@
 
 namespace _2026.Days.Day03;
 
-public class Day3Part2 : Part<int>
+public class Day3Part2 : Part
 {
-    public override int Run(string input)
+    public override string Run(string input)
     {
         var map = GetMap(input);
         var result = 0L;
@@ -43,7 +43,7 @@ public class Day3Part2 : Part<int>
             }
         }
         
-        return (int)(result / 4);
+        return ((int)(result / 4)).ToString();
     }
 
     private static string[][] GetMap(string input)

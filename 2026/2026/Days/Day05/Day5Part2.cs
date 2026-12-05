@@ -2,9 +2,9 @@
 
 namespace _2026.Days.Day05;
 
-public class Day5Part2 : Part<int>
+public class Day5Part2 : Part
 {
-    public override int Run(string input)
+    public override string Run(string input)
     {
         var buttons = input.Replace("[", string.Empty).Replace("]", string.Empty).Split(' ');
         var values = new HashSet<int>();
@@ -50,6 +50,6 @@ public class Day5Part2 : Part<int>
             }
         }
         
-        return values.Sum();
+        return values.Sum().ToString();
     }
 }

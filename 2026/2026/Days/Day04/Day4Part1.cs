@@ -2,13 +2,13 @@
 
 namespace _2026.Days.Day04;
 
-public class Day4Part1 : Part<int>
+public class Day4Part1 : Part
 {
-    public override int Run(string input)
+    public override string Run(string input)
     {
         var barcodes = input.Split("\r\n");
 
-        return barcodes.Sum(GetShortestSequence);
+        return barcodes.Sum(GetShortestSequence).ToString();
     }
 
     private static int GetShortestSequence(string barcode)

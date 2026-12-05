@@ -2,15 +2,15 @@
 
 namespace _2026.Days.Day01;
 
-public class Day1Part2 : Part<long>
+public class Day1Part2 : Part
 {
-    public override long Run(string input)
+    public override string Run(string input)
     {
         var values = FillValues(input);
         var sorted = values.OrderBy(x => x.Value).ToDictionary();
         var mostCommonElements = sorted.Take(new Range(0, 3));
         var result = mostCommonElements.Aggregate(1, (x, y) => x * y.Key);
-        return result;
+        return result.ToString();
     }
 
     private static Dictionary<int, int> FillValues(string input)

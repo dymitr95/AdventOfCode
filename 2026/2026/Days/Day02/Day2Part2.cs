@@ -2,9 +2,9 @@
 
 namespace _2026.Days.Day02;
 
-public class Day2Part2 : Part<int>
+public class Day2Part2 : Part
 {
-    public override int Run(string input)
+    public override string Run(string input)
     {
 
         var result = 0;
@@ -20,7 +20,7 @@ public class Day2Part2 : Part<int>
             actualPosition = nextPosition;
         }
 
-        return result;
+        return result.ToString();
     }
 
     private static int GetPosition(char letter)

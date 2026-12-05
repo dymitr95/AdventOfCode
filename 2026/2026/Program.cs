@@ -1,42 +1,28 @@
-﻿using _2026.Days.Day01;
-using _2026.Days.Day02;
-using _2026.Days.Day03;
-using _2026.Days.Day04;
-using _2026.Days.Day05;
-using _2026.Structure;
+﻿using _2026.Structure;
 
-var totalTime = 0.0;
-double dayTotalTime;
 
-//DAY 1
-// var day1 = new Day<long, long>(1, new Day1Part1(), new Day1Part2());
-// dayTotalTime = day1.Solve();
-// Console.WriteLine($"Day total runtime: {dayTotalTime:F3} ms");
-// totalTime += dayTotalTime;
+SolveDay(5);
+//SolveAll();
 
-//DAY 2
-// var day2 = new Day<int, int>(2, new Day2Part1(), new Day2Part2());
-// dayTotalTime = day2.Solve();
-// Console.WriteLine($"Day total runtime: {dayTotalTime:F3} ms");
-// totalTime += dayTotalTime;
 
-//DAY 3
-// var day3 = new Day<int, int>(3, new Day3Part1(), new Day3Part2());
-// dayTotalTime = day3.Solve();
-// Console.WriteLine($"Day total runtime: {dayTotalTime:F3} ms");
-// totalTime += dayTotalTime;
+return;
 
-//DAY 4
-// var day4 = new Day<int, int>(4, new Day4Part1(), new Day4Part2());
-// dayTotalTime = day4.Solve();
-// Console.WriteLine($"Day total runtime: {dayTotalTime:F3} ms");
-// totalTime += dayTotalTime;
+void SolveDay(int dayNumber)
+{
+    var dayTotalTime = Creator.CreateAndSolve(dayNumber);
+    Console.WriteLine($"Day total runtime: {dayTotalTime:F3} ms");
+}
 
-//DAY 5
-var day5 = new Day<int, int>(5, new Day5Part1(), new Day5Part2());
-dayTotalTime = day5.Solve();
-Console.WriteLine($"Day total runtime: {dayTotalTime:F3} ms");
-totalTime += dayTotalTime;
-
-Console.WriteLine(new string('-', 20));
-Console.WriteLine($"All days total runtime: {totalTime:F3} ms");
+void SolveAll()
+{
+    var totalTime = 0.0;
+    var solutionsCount = Directory.GetDirectories("../../../Days").Length;
+    for (var i = 1; i <= solutionsCount; i++)
+    {
+        var dayTotalTime = Creator.CreateAndSolve(i);
+        Console.WriteLine($"Day total runtime: {dayTotalTime:F3} ms");
+        totalTime += dayTotalTime;
+    }
+    Console.WriteLine(new string('-', 20));
+    Console.WriteLine($"All days total runtime: {totalTime/1000:F3} s");
+}

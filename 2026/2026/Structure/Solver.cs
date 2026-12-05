@@ -2,11 +2,11 @@
 
 namespace _2026.Structure;
 
-public class Solver<T1, T2>(string inputPath)
+public class Solver(string inputPath)
 {
     private string Input { get; } = GetInput(inputPath);
 
-    public double RunPartOne(Part<T1> partOne)
+    public double RunPartOne(Part partOne)
     {
         var stopwatch = Stopwatch.StartNew();
         Console.WriteLine($"First result: {partOne.Run(Input)}");
@@ -15,7 +15,7 @@ public class Solver<T1, T2>(string inputPath)
         return stopwatch.Elapsed.TotalMilliseconds;
     }
 
-    public double RunPartTwo(Part<T2> partTwo)
+    public double RunPartTwo(Part partTwo)
     {
         var stopwatch = Stopwatch.StartNew();
         Console.WriteLine($"Second result: {partTwo.Run(Input)}");

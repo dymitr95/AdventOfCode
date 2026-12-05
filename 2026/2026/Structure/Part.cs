@@ -1,6 +1,6 @@
 ﻿namespace _2026.Structure;
 
-public abstract class Part <T>
+public abstract class Part
 {
-    public abstract T Run(string input);
+    public abstract string Run(string input);
 }

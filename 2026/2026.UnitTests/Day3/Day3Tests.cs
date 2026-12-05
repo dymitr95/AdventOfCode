@@ -5,8 +5,8 @@ namespace _2026.UnitTests.Day3;
 
 public class Day3Tests
 {
-    private Part<int> _part1;
-    private Part<int> _part2;
+    private Part _part1;
+    private Part _part2;
     
     [SetUp]
     public void Setup()
@@ -15,17 +15,17 @@ public class Day3Tests
         _part2 = new Day3Part2();
     }
 
-    [TestCase("#.###\r\n.##.#\r\n##.##\r\n.#.#.\r\n.##.#", 1)]
-    [TestCase("#...#..\r\n.......\r\n..#...#\r\n.......\r\n#...#..\r\n.......\r\n..#...#", 2)]
-    [TestCase("#####\r\n#####\r\n#####\r\n#####\r\n#####", 30)]
-    public void Part1Tests(string input, int expected)
+    [TestCase("#.###\r\n.##.#\r\n##.##\r\n.#.#.\r\n.##.#", "1")]
+    [TestCase("#...#..\r\n.......\r\n..#...#\r\n.......\r\n#...#..\r\n.......\r\n..#...#", "2")]
+    [TestCase("#####\r\n#####\r\n#####\r\n#####\r\n#####", "30")]
+    public void Part1Tests(string input, string expected)
     {
         var result = _part1.Run(input);
         Assert.That(result, Is.EqualTo(expected));
     }
     
-    [TestCase("#######\r\n#######\r\n#######\r\n#######\r\n#######\r\n#######\r\n#######", 196)]
-    public void Part2Tests(string input, int expected)
+    [TestCase("#######\r\n#######\r\n#######\r\n#######\r\n#######\r\n#######\r\n#######", "196")]
+    public void Part2Tests(string input, string expected)
     {
         var result = _part2.Run(input);
         Assert.That(result, Is.EqualTo(expected));

@@ -1,12 +1,12 @@
 ﻿namespace _2026.Structure;
 
-public class Day<T1, T2>
+public class Day
 {
-    private Part<T1> PartOne { get; set; }
-    private Part<T2>? PartTwo { get; set; }
+    private Part PartOne { get; set; }
+    private Part? PartTwo { get; set; }
     private string InputPath { get; set; }
     
-    public Day(int dayNumber, Part<T1> partOne, Part<T2>? partTwo = null)
+    public Day(int dayNumber, Part partOne, Part? partTwo = null)
     {
         Console.WriteLine(new string('-', 20));
         Console.WriteLine($"> Day {dayNumber} <");
@@ -18,7 +18,7 @@ public class Day<T1, T2>
     public double Solve()
     {
         var totalTime = 0.0;
-        var solver = new Solver<T1, T2>(InputPath);
+        var solver = new Solver(InputPath);
         totalTime += solver.RunPartOne(PartOne);
 
         if (PartTwo == null)

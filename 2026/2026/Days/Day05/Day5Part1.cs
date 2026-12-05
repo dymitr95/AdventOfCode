@@ -2,9 +2,9 @@
 
 namespace _2026.Days.Day05;
 
-public class Day5Part1 : Part<int>
+public class Day5Part1 : Part
 {
-    public override int Run(string input)
+    public override string Run(string input)
     {
         var commands = input.Replace("[", string.Empty).Replace("]", string.Empty).Split(' ');
         var variants = GetAllVariants(commands).ToList();
@@ -61,7 +61,7 @@ public class Day5Part1 : Part<int>
             values.Add(sequence.Value);
         }
         
-        return values.Sum();
+        return values.Sum().ToString();
     }
 
     private static IEnumerable<string> GetAllVariants(string[] commands)
