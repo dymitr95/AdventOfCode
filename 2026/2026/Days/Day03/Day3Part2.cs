@@ -6,64 +6,40 @@ public class Day3Part2 : Part
 {
     public override string Run(string input)
     {
-        var map = GetMap(input);
+        var rows = input.Split("\r\n");
+        var h = rows.Length;
+        var w = rows[0].Length;
+
+        var tree = new bool[h * w];
+        for (var y = 0; y < h; y++)
+        for (var x = 0; x < w; x++)
+            tree[y * w + x] = rows[y][x] == '#';
+
         var result = 0L;
-        var trees = new List<(int x, int y)>();
-        
-        for (var i = 0; i < map.Length; i++)
-        {
-            for (var j = 0; j < map[i].Length; j++)
-            {
-                if (map[i][j] == "#")
-                {
-                    trees.Add((j, i));
-                }
-            }
-        }
 
-        foreach (var treeA in trees)
+        for (var y = 0; y < h; y++)
         {
-            foreach (var treeB in trees)
+            for (var x = 0; x < w; x++)
             {
-                if (treeA == treeB)
-                {
-                    continue;
-                }
-
-                var dx = treeB.x - treeA.x;
-                var dy = treeB.y - treeA.y;
+                if (!tree[y * w + x]) continue;
                 
-                var treeC = (treeB.x - dy, treeB.y + dx);
-                var treeD = (treeA.x - dy, treeA.y + dx);
-
-                if (trees.Contains(treeC) && trees.Contains(treeD))
+                for (var dy = 0; dy <= x && dy < h - 1 - y; dy++)
                 {
-                    result++;
+                    var maxDx = Math.Min(w - 1 - x, h - 1 - y - dy);
+
+                    for (var dx = 1; dx <= maxDx; dx++)
+                    {
+                        if (tree[(y + dy) * w + (x + dx)] &&
+                            tree[(y + dy + dx) * w + (x + dx - dy)] &&
+                            tree[(y + dx) * w + (x - dy)])
+                        {
+                            result++;
+                        }
+                    }
                 }
             }
         }
-        
-        return ((int)(result / 4)).ToString();
-    }
 
-    private static string[][] GetMap(string input)
-    {
-        var splitted = input.Split("\r\n");
-        var map = new string[splitted.Length][];
-
-        for (var i = 0; i < splitted.Length; i++)
-        {
-            for (var j = 0; j < splitted[i].Length; j++)
-            {
-                if (j == 0)
-                {
-                    map[i] = new string[splitted[i].Length];
-                }
-
-                map[i][j] = splitted[i][j].ToString();
-            }
-        }
-        
-        return map;
+        return result.ToString();
     }
 }
