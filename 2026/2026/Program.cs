@@ -1,7 +1,7 @@
 ﻿using _2026.Structure;
 
 
-SolveDay(7);
+SolveDay(8);
 //SolveAll();
 
 
