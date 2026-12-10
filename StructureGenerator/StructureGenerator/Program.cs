@@ -5,7 +5,7 @@ while (dir?.Name != "AdventOfCode")
 }
 
 const string year = "2026";
-const int dayNumber = 9;
+const int dayNumber = 10;
 
 var day = $"Day0{dayNumber}";
 var classDayPart = $"Day{dayNumber}";
