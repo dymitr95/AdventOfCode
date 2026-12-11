@@ -5,9 +5,9 @@ while (dir?.Name != "AdventOfCode")
 }
 
 const string year = "2026";
-const int dayNumber = 10;
+const int dayNumber = 11;
 
-var day = $"Day0{dayNumber}";
+var day = dayNumber < 10 ? $"Day0{dayNumber}" : $"Day{dayNumber}";
 var classDayPart = $"Day{dayNumber}";
 var inputFileName = $"day{dayNumber}.txt";
 
